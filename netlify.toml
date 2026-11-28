@@ -1,0 +1,8 @@
+# The site's source is committed as a single archive (TrackWorldBD.zip) holding a
+# plain HTML/CSS site plus a PHP/MySQL CRUD. There is no framework or package
+# manager; the build just unpacks the archive. PHP and SQL files are left out
+# because Netlify serves static files and cannot execute PHP — publishing them
+# would only expose their source as downloads.
+[build]
+  command = "rm -rf dist && unzip -q -o TrackWorldBD.zip -d dist -x '*.php' '*.sql'"
+  publish = "dist/Proyecto1"
